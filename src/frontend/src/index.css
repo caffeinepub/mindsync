@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "GeneralSans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* MindSync dark-only palette */
+    --background: 0.16 0.035 240;
+    --foreground: 0.97 0.01 240;
+
+    --card: 0.22 0.03 240;
+    --card-foreground: 0.97 0.01 240;
+
+    --popover: 0.24 0.03 240;
+    --popover-foreground: 0.97 0.01 240;
+
+    --primary: 0.6 0.19 245;
+    --primary-foreground: 0.97 0.01 240;
+
+    --secondary: 0.28 0.03 240;
+    --secondary-foreground: 0.97 0.01 240;
+
+    --muted: 0.26 0.025 240;
+    --muted-foreground: 0.76 0.02 240;
+
+    --accent: 0.6 0.19 245;
+    --accent-foreground: 0.97 0.01 240;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.97 0.01 240;
+
+    --border: 0.35 0.03 240;
+    --input: 0.28 0.03 240;
+    --ring: 0.6 0.19 245;
+
+    --chart-1: 0.488 0.243 264.376;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+
+    --sidebar: 0.19 0.032 240;
+    --sidebar-foreground: 0.97 0.01 240;
+    --sidebar-primary: 0.6 0.19 245;
+    --sidebar-primary-foreground: 0.97 0.01 240;
+    --sidebar-accent: 0.26 0.025 240;
+    --sidebar-accent-foreground: 0.97 0.01 240;
+    --sidebar-border: 0.35 0.03 240;
+    --sidebar-ring: 0.6 0.19 245;
+  }
+
+  .dark {
+    --background: 0.16 0.035 240;
+    --foreground: 0.97 0.01 240;
+    --card: 0.22 0.03 240;
+    --card-foreground: 0.97 0.01 240;
+    --popover: 0.24 0.03 240;
+    --popover-foreground: 0.97 0.01 240;
+    --primary: 0.6 0.19 245;
+    --primary-foreground: 0.97 0.01 240;
+    --secondary: 0.28 0.03 240;
+    --secondary-foreground: 0.97 0.01 240;
+    --muted: 0.26 0.025 240;
+    --muted-foreground: 0.76 0.02 240;
+    --accent: 0.6 0.19 245;
+    --accent-foreground: 0.97 0.01 240;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.97 0.01 240;
+    --border: 0.35 0.03 240;
+    --input: 0.28 0.03 240;
+    --ring: 0.6 0.19 245;
+    --sidebar: 0.19 0.032 240;
+    --sidebar-foreground: 0.97 0.01 240;
+    --sidebar-primary: 0.6 0.19 245;
+    --sidebar-primary-foreground: 0.97 0.01 240;
+    --sidebar-accent: 0.26 0.025 240;
+    --sidebar-accent-foreground: 0.97 0.01 240;
+    --sidebar-border: 0.35 0.03 240;
+    --sidebar-ring: 0.6 0.19 245;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "GeneralSans", system-ui, sans-serif;
+    background: linear-gradient(160deg, #0b1626 0%, #0e2138 100%);
+    min-height: 100vh;
+  }
+}
+
+/* Thinking animation */
+@keyframes thinking-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.thinking-dot {
+  animation: thinking-pulse 1.4s ease-in-out infinite;
+}
+.thinking-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.thinking-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Glow text effect */
+.glow-text {
+  text-shadow: 0 0 20px rgba(47, 140, 255, 0.6), 0 0 40px
+    rgba(47, 140, 255, 0.3), 0 0 80px rgba(47, 140, 255, 0.15);
+}
+
+/* Particle canvas */
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Letter reveal */
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-reveal {
+  display: inline-block;
+  animation: letterReveal 0.3s ease forwards;
+}
+
+/* Panic overlay */
+.panic-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+  cursor: pointer;
+}
+
+/* Card highlight */
+.card-highlight {
+  background: linear-gradient(160deg, #2a3544 0%, #1f2a38 100%);
+  border-top: 1px solid rgba(242, 246, 255, 0.08);
+}
+
+/* Reveal card */
+.reveal-card {
+  background: linear-gradient(135deg, #1a2535 0%, #0f1d2e 100%);
+  border: 1px solid #3b4656;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #3b4656;
+  border-radius: 3px;
+}
